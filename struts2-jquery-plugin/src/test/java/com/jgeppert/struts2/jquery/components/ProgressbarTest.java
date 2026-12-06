@@ -16,6 +16,7 @@ class ProgressbarTest extends AbstractComponentBaseTest {
         void noneSet() {
             Progressbar progressbar = new Progressbar(valueStack, null, null);
             progressbar.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            progressbar.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             progressbar.evaluateParams();
 
@@ -35,6 +36,7 @@ class ProgressbarTest extends AbstractComponentBaseTest {
         void allSet() {
             Progressbar progressbar = new Progressbar(valueStack, null, null);
             progressbar.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            progressbar.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             progressbar.setId("myId");
 
             progressbar.setValue("75");

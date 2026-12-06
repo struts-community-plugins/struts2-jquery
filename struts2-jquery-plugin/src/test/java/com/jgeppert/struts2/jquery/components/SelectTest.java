@@ -16,6 +16,7 @@ class SelectTest extends AbstractComponentBaseTest {
         void noneSet() {
             Select select = new Select(valueStack, null, null);
             select.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            select.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             select.evaluateParams();
 
@@ -36,6 +37,7 @@ class SelectTest extends AbstractComponentBaseTest {
         void allSet() {
             Select select = new Select(valueStack, null, null);
             select.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            select.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             select.setId("myId");
 
             select.setEmptyOption("true");

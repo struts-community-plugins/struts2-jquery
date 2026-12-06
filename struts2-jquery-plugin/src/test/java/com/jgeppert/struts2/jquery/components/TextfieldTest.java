@@ -16,6 +16,7 @@ class TextfieldTest extends AbstractComponentBaseTest {
         void noneSet() {
             Textfield textfield = new Textfield(valueStack, null, null);
             textfield.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            textfield.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             textfield.evaluateParams();
 
@@ -35,6 +36,7 @@ class TextfieldTest extends AbstractComponentBaseTest {
         void allSet() {
             Textfield textfield = new Textfield(valueStack, null, null);
             textfield.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            textfield.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             textfield.setId("myId");
 
             textfield.setSize("200");

@@ -16,6 +16,7 @@ class SliderTest extends AbstractComponentBaseTest {
         void noneSet() {
             Slider slider = new Slider(valueStack, null, null);
             slider.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            slider.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             slider.evaluateParams();
 
@@ -43,6 +44,7 @@ class SliderTest extends AbstractComponentBaseTest {
         void allSet() {
             Slider slider = new Slider(valueStack, null, null);
             slider.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            slider.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             slider.setId("myId");
 
             slider.setAnimate("true");

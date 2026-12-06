@@ -16,6 +16,7 @@ class DatePickerTest extends AbstractComponentBaseTest {
         void noneSet() {
             DatePicker datePicker = new DatePicker(valueStack, null, null);
             datePicker.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            datePicker.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             datePicker.evaluateParams();
 
@@ -47,6 +48,7 @@ class DatePickerTest extends AbstractComponentBaseTest {
         void allSet() {
             DatePicker datePicker = new DatePicker(valueStack, null, null);
             datePicker.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            datePicker.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             datePicker.setId("myId");
             datePicker.setParentTheme("vader");

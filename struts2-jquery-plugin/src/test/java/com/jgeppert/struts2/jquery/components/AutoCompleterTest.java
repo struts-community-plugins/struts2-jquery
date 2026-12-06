@@ -16,6 +16,7 @@ class AutoCompleterTest extends AbstractComponentBaseTest {
         void noneSet() {
             Autocompleter autocompleter = new Autocompleter(valueStack, null, null);
             autocompleter.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            autocompleter.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             autocompleter.evaluateParams();
 
@@ -37,6 +38,7 @@ class AutoCompleterTest extends AbstractComponentBaseTest {
         void allSet() {
             Autocompleter autocompleter = new Autocompleter(valueStack, null, null);
             autocompleter.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            autocompleter.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             autocompleter.setId("myId");
             autocompleter.setDelay("500");

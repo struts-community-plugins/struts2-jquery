@@ -16,6 +16,7 @@ public class TabTest extends AbstractComponentBaseTest {
         void noneSet() {
             Tab tab = new Tab(valueStack, null, null);
             tab.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            tab.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             tab.evaluateParams();
 
@@ -34,6 +35,7 @@ public class TabTest extends AbstractComponentBaseTest {
         void allSet() {
             Tab tab = new Tab(valueStack, null, null);
             tab.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            tab.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             tab.setId("myId");
 
             tab.setClosable("false");

@@ -16,6 +16,7 @@ class RadioTest extends AbstractComponentBaseTest {
         void noneSet() {
             Radio radio = new Radio(valueStack, null, null);
             radio.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            radio.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             radio.evaluateParams();
 
@@ -35,6 +36,7 @@ class RadioTest extends AbstractComponentBaseTest {
         void allSet() {
             Radio radio = new Radio(valueStack, null, null);
             radio.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            radio.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             radio.setId("myId");
 
             radio.setButtonset("true");

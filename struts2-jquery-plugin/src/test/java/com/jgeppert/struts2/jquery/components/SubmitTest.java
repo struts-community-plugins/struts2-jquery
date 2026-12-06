@@ -16,6 +16,7 @@ class SubmitTest extends AbstractComponentBaseTest {
         void noneSet() {
             Submit submit = new Submit(valueStack, null, null);
             submit.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            submit.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             submit.evaluateParams();
 
@@ -39,6 +40,7 @@ class SubmitTest extends AbstractComponentBaseTest {
         void allSet() {
             Submit submit = new Submit(valueStack, null, null);
             submit.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            submit.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             submit.setId("myId");
 
             submit.setType("button");
