@@ -16,6 +16,7 @@ class DivTest extends AbstractComponentBaseTest {
         void noneSet() {
             Div div = new Div(valueStack, null, null);
             div.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            div.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             div.evaluateParams();
 
@@ -35,6 +36,7 @@ class DivTest extends AbstractComponentBaseTest {
         void allSet() {
             Div div = new Div(valueStack, null, null);
             div.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            div.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             div.setId("myId");
             div.setUpdateFreq("300");

@@ -16,6 +16,7 @@ class SpinnerTest extends AbstractComponentBaseTest {
         void noneSet() {
             Spinner spinner = new Spinner(valueStack, null, null);
             spinner.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            spinner.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             spinner.evaluateParams();
 
@@ -36,6 +37,7 @@ class SpinnerTest extends AbstractComponentBaseTest {
         void allSet() {
             Spinner spinner = new Spinner(valueStack, null, null);
             spinner.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            spinner.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             spinner.setId("myId");
 
             spinner.setMax("50");

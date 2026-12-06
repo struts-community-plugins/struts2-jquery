@@ -16,6 +16,7 @@ class AnchorTest extends AbstractComponentBaseTest {
         void noneSet() {
             Anchor anchor = new Anchor(valueStack, null, null);
             anchor.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            anchor.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             anchor.evaluateParams();
 
@@ -37,6 +38,7 @@ class AnchorTest extends AbstractComponentBaseTest {
         void allSet() {
             Anchor anchor = new Anchor(valueStack, null, null);
             anchor.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            anchor.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             anchor.setId("myId");
             anchor.setOpenDialog("theOpenDialog");

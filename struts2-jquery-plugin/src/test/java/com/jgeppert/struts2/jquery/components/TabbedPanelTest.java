@@ -16,6 +16,7 @@ class TabbedPanelTest extends AbstractComponentBaseTest {
         void noneSet() {
             TabbedPanel tabbedPanel = new TabbedPanel(valueStack, null, null);
             tabbedPanel.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            tabbedPanel.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             tabbedPanel.evaluateParams();
 
@@ -37,6 +38,7 @@ class TabbedPanelTest extends AbstractComponentBaseTest {
         void allSet() {
             TabbedPanel tabbedPanel = new TabbedPanel(valueStack, null, null);
             tabbedPanel.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            tabbedPanel.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             tabbedPanel.setId("myId");
 
             tabbedPanel.setSelectedTab("1");

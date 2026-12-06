@@ -16,6 +16,7 @@ class HeadTest extends AbstractComponentBaseTest{
         void testNoneSet() {
             Head head = new Head(valueStack, null, null);
             head.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            head.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             head.setTemplateDir("template");
 
             head.evaluateParams();
@@ -40,6 +41,7 @@ class HeadTest extends AbstractComponentBaseTest{
         void testAllSet() {
             Head head = new Head(valueStack, null, null);
             head.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            head.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             head.setTemplateDir("template");
             head.setJquery("true");

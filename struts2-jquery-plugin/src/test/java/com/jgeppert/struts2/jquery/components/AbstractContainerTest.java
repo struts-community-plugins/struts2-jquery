@@ -18,6 +18,7 @@ class AbstractContainerTest extends AbstractComponentBaseTest {
         void noneSet() {
             AbstractContainer abstractContainer = new AbstractContainerImpl(valueStack);
             abstractContainer.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            abstractContainer.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             abstractContainer.evaluateParams();
 
@@ -43,6 +44,7 @@ class AbstractContainerTest extends AbstractComponentBaseTest {
         void allSet() {
             AbstractContainer abstractContainer = new AbstractContainerImpl(valueStack);
             abstractContainer.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            abstractContainer.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             abstractContainer.setReloadTopics("theReloadTopic");
             abstractContainer.setBindOn("theBindOn");

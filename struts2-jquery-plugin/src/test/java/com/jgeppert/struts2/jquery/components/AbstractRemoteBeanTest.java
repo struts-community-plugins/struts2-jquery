@@ -18,6 +18,7 @@ class AbstractRemoteBeanTest extends AbstractComponentBaseTest {
         void noneSet() {
             AbstractRemoteBean abstractRemoteBean = new AbstractRemoteBeanImpl(valueStack);
             abstractRemoteBean.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            abstractRemoteBean.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             abstractRemoteBean.evaluateParams();
 
@@ -34,6 +35,7 @@ class AbstractRemoteBeanTest extends AbstractComponentBaseTest {
         void allSet() {
             AbstractRemoteBean abstractTopicsBean = new AbstractRemoteBeanImpl(valueStack);
             abstractTopicsBean.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            abstractTopicsBean.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             
             abstractTopicsBean.setHref("/the-url?paramKey=paramValue");
             abstractTopicsBean.setTargets("theTarget");

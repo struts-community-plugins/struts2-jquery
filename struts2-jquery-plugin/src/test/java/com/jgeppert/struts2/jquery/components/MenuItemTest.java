@@ -16,6 +16,7 @@ class MenuItemTest extends AbstractComponentBaseTest {
         void noneSet() {
             MenuItem menuItem = new MenuItem(valueStack, null, null);
             menuItem.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            menuItem.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             menuItem.evaluateParams();
 
@@ -35,6 +36,7 @@ class MenuItemTest extends AbstractComponentBaseTest {
         void allSet() {
             MenuItem menuItem = new MenuItem(valueStack, null, null);
             menuItem.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            menuItem.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             menuItem.setId("myId");
 
             menuItem.setTitle("menu item title");

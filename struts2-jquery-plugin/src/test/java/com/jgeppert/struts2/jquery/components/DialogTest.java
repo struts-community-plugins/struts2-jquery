@@ -16,6 +16,7 @@ class DialogTest extends AbstractComponentBaseTest {
         void noneSet() {
             Dialog dialog = new Dialog(valueStack, null, null);
             dialog.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            dialog.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             dialog.evaluateParams();
 
@@ -39,6 +40,7 @@ class DialogTest extends AbstractComponentBaseTest {
         void allSet() {
             Dialog dialog = new Dialog(valueStack, null, null);
             dialog.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            dialog.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             dialog.setId("myId");
             dialog.setAppendTo("#someElem");

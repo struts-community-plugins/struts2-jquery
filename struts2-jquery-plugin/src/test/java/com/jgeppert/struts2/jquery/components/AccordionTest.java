@@ -16,6 +16,7 @@ class AccordionTest extends AbstractComponentBaseTest {
         void noneSet() {
             Accordion accordion = new Accordion(valueStack, null, null);
             accordion.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            accordion.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             accordion.evaluateParams();
 
@@ -32,6 +33,7 @@ class AccordionTest extends AbstractComponentBaseTest {
         void allSet() {
             Accordion accordion = new Accordion(valueStack, null, null);
             accordion.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            accordion.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             accordion.setActive("2");
             accordion.setAnimate("200");

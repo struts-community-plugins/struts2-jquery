@@ -18,6 +18,7 @@ class AbstractTopcisBeanTest extends AbstractComponentBaseTest {
         void noneSet() {
             AbstractTopicsBean abstractTopicsBean = new AbstractTopicsBeanImpl(valueStack);
             abstractTopicsBean.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            abstractTopicsBean.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             abstractTopicsBean.evaluateParams();
 
@@ -33,6 +34,7 @@ class AbstractTopcisBeanTest extends AbstractComponentBaseTest {
         void allSet() {
             AbstractTopicsBean abstractTopicsBean = new AbstractTopicsBeanImpl(valueStack);
             abstractTopicsBean.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            abstractTopicsBean.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             abstractTopicsBean.setOnBeforeTopics("theBeforeTopic");
             abstractTopicsBean.setOnAfterValidationTopics("theAfterValidationTopic");

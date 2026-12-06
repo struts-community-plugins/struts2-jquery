@@ -16,6 +16,7 @@ class TextareaTest extends AbstractComponentBaseTest {
         void noneSet() {
             Textarea textarea = new Textarea(valueStack, null, null);
             textarea.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            textarea.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             textarea.evaluateParams();
 
@@ -35,6 +36,7 @@ class TextareaTest extends AbstractComponentBaseTest {
         void allSet() {
             Textarea textarea = new Textarea(valueStack, null, null);
             textarea.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            textarea.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             textarea.setId("myId");
 
             textarea.setReadonly("false");

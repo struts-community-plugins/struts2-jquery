@@ -18,6 +18,7 @@ class AbstractFormElementTest extends AbstractComponentBaseTest {
         void noneSet() {
             AbstractFormElement abstractRemoteBean = new AbstractFormElementImpl(valueStack);
             abstractRemoteBean.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            abstractRemoteBean.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             abstractRemoteBean.evaluateParams();
 
@@ -32,6 +33,7 @@ class AbstractFormElementTest extends AbstractComponentBaseTest {
         void allSet() {
             AbstractFormElement abstractFormElement = new AbstractFormElementImpl(valueStack);
             abstractFormElement.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            abstractFormElement.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
             
             abstractFormElement.setParentTheme("vader");
 

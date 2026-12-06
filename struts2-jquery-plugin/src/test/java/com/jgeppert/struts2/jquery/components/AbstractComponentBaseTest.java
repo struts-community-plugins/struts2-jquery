@@ -1,5 +1,6 @@
 package com.jgeppert.struts2.jquery.components;
 
+import org.apache.struts2.config.ScopedConstantProvider;
 import org.apache.struts2.conversion.impl.XWorkConverter;
 import org.apache.struts2.ognl.OgnlCacheFactory;
 import org.apache.struts2.ognl.ProviderAllowlist;
@@ -19,6 +20,8 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
 public abstract class AbstractComponentBaseTest {
+
+    protected static final ScopedConstantProvider NO_SCOPED_CONSTANTS = name -> null;
 
     private static final TestXworkConverter converter;
 

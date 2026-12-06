@@ -16,6 +16,7 @@ class CheckboxListTest extends AbstractComponentBaseTest {
         void noneSet() {
             CheckboxList checkboxList = new CheckboxList(valueStack, null, null);
             checkboxList.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            checkboxList.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             checkboxList.evaluateParams();
 
@@ -35,6 +36,7 @@ class CheckboxListTest extends AbstractComponentBaseTest {
         void allSet() {
             CheckboxList checkboxList = new CheckboxList(valueStack, null, null);
             checkboxList.setCspNonceReader(new StrutsCspNonceReader(CspNonceSource.SESSION.name()));
+            checkboxList.setScopedConstantProvider(NO_SCOPED_CONSTANTS);
 
             checkboxList.setId("myId");
 
